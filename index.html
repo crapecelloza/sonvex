@@ -11,135 +11,157 @@
 *{box-sizing:border-box}
 :root{
 --bg:#09090f;
---panel:#171720;
+--panel:#191921;
 --accent:#a78bfa;
---muted:#92929f;
+--muted:#9999aa;
 }
 body{
 margin:0;
 background:var(--bg);
-color:white;
+color:#fff;
 font-family:-apple-system,BlinkMacSystemFont,sans-serif;
-min-height:100dvh;
 }
 header{
-padding:24px;
-padding-top:calc(24px + env(safe-area-inset-top));
 display:flex;
-align-items:center;
 justify-content:space-between;
+align-items:center;
+padding:24px 20px;
+padding-top:calc(24px + env(safe-area-inset-top));
 }
 .logo{
-font-size:25px;
-font-weight:900;
-letter-spacing:5px;
 color:var(--accent);
+font-weight:900;
+font-size:25px;
+letter-spacing:5px;
 }
-.version{
-font-size:11px;
-color:var(--muted);
-}
-main{padding:0 20px 210px}
+.version{color:var(--muted);font-size:11px}
+main{padding:0 18px 240px}
 .hero{
-background:linear-gradient(135deg,#673ab7,#24143d,#15151d);
-padding:28px 22px;
-border-radius:26px;
-margin-bottom:28px;
+background:linear-gradient(135deg,#5934a4,#21152f,#15151d);
+border-radius:24px;
+padding:25px;
+margin-bottom:26px;
 }
-.hero h1{font-size:32px;margin:12px 0}
-.hero p{color:#d6c9f8;font-size:14px}
-.tag{
-font-size:10px;
-letter-spacing:2px;
-font-weight:bold;
-}
+.hero small{letter-spacing:2px}
+.hero h1{font-size:30px;margin:12px 0}
+.hero p{color:#d5c9f5;font-size:14px}
+h2{font-size:23px;margin-top:24px}
 button{
 border:0;
-cursor:pointer;
+color:inherit;
+background:none;
 font:inherit;
-color:white;
+cursor:pointer;
 }
 .primary{
 background:var(--accent);
-color:#100b1b;
-font-weight:700;
-padding:14px 20px;
+color:#100c19;
+padding:13px 22px;
 border-radius:30px;
-}
-h2{font-size:22px}
-.cards{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
-}
-.card{
-padding:20px;
-border-radius:20px;
-background:var(--panel);
-min-height:125px;
-text-align:left;
-}
-.card span{
-display:block;
-font-size:30px;
-color:var(--accent);
-margin-bottom:18px;
-}
-.card strong{font-size:15px}
-.muted{color:var(--muted);font-size:14px}
-input[type=search]{
-width:100%;
-background:var(--panel);
-border:1px solid #30303e;
-color:white;
-padding:17px;
-border-radius:15px;
-font-size:16px;
+font-weight:700;
 }
 .page{display:none}
 .page.active{display:block}
+.muted{color:var(--muted);font-size:13px}
 .track{
-width:100%;
 display:flex;
 align-items:center;
 gap:12px;
-padding:14px 0;
-background:none;
-text-align:left;
-border-bottom:1px solid #24242e;
+padding:12px 0;
+border-bottom:1px solid #22222c;
 }
-.track-icon{
-width:46px;
-height:46px;
-display:grid;
-place-items:center;
-background:#30234a;
-border-radius:12px;
-color:var(--accent);
+.cover{
+width:54px;
+height:54px;
+border-radius:10px;
+background:#302343;
+object-fit:cover;
 flex-shrink:0;
 }
-.track-name{
-overflow:hidden;
-text-overflow:ellipsis;
-white-space:nowrap;
+.trackinfo{
+flex:1;
+min-width:0;
+text-align:left;
+padding:0;
 }
+.trackinfo strong,.trackinfo small{
+display:block;
+overflow:hidden;
+white-space:nowrap;
+text-overflow:ellipsis;
+}
+.trackinfo strong{font-size:15px}
+.trackinfo small{
+color:var(--muted);
+margin-top:5px;
+font-size:12px;
+}
+.like{
+font-size:24px;
+color:var(--accent);
+padding:10px;
+}
+input[type=search]{
+width:100%;
+background:var(--panel);
+border:1px solid #34343f;
+border-radius:15px;
+padding:16px;
+font-size:16px;
+color:white;
+}
+.searchform{
+display:flex;
+gap:8px;
+}
+.searchform input{min-width:0}
 .player{
 position:fixed;
-bottom:calc(76px + env(safe-area-inset-bottom));
-left:12px;
-right:12px;
-background:#252032;
-padding:13px;
+left:10px;
+right:10px;
+bottom:calc(72px + env(safe-area-inset-bottom));
+padding:12px;
+background:#211b30;
+border:1px solid #382d4b;
 border-radius:18px;
+z-index:10;
 }
-.now{
-font-size:14px;
-overflow:hidden;
-text-overflow:ellipsis;
-white-space:nowrap;
-margin-bottom:8px;
+.playerrow{
+display:flex;
+align-items:center;
+gap:10px;
 }
-audio{width:100%;height:38px}
+.playerrow .cover{
+width:44px;
+height:44px;
+}
+.controls{
+display:flex;
+align-items:center;
+gap:4px;
+}
+.controls button{
+font-size:21px;
+padding:8px;
+}
+#play{
+background:var(--accent);
+color:#100b19;
+border-radius:50%;
+width:42px;
+height:42px;
+}
+#progress{
+width:100%;
+accent-color:var(--accent);
+margin:10px 0 0;
+}
+.times{
+display:flex;
+justify-content:space-between;
+font-size:10px;
+color:var(--muted);
+}
 nav{
 position:fixed;
 bottom:0;
@@ -148,93 +170,103 @@ right:0;
 display:flex;
 justify-content:space-around;
 background:#111118;
-padding:12px 0 calc(12px + env(safe-area-inset-bottom));
 border-top:1px solid #25252f;
+padding:10px 0 calc(10px + env(safe-area-inset-bottom));
+z-index:11;
 }
 nav button{
-background:none;
 color:var(--muted);
 font-size:11px;
 min-width:80px;
 }
 nav button span{
 display:block;
-font-size:24px;
-margin-bottom:5px;
+font-size:25px;
+margin-bottom:4px;
 }
 nav button.active{color:var(--accent)}
+.status{
+color:var(--muted);
+padding:16px 0;
+font-size:14px;
+}
 </style>
 </head>
 <body>
 
 <header>
 <div class="logo">SONVEX</div>
-<div class="version">V.01</div>
+<div class="version">V.02</div>
 </header>
 
 <main>
 <section id="home" class="page active">
 <div class="hero">
-<div class="tag">SOUND WITHOUT LIMITS</div>
-<h1>Твоя музыка.<br>Твои правила.</h1>
-<p>Без рекламы. Без подписок.</p>
-<button class="primary" onclick="showPage('library')">
-Моя музыка
+<small>SOUND WITHOUT LIMITS</small>
+<h1>Почувствуй<br>каждый звук.</h1>
+<p>Твоя музыка. Твои правила.</p>
+<button class="primary" onclick="showPage('search')">
+Найти музыку
 </button>
 </div>
 
-<h2>Твоя коллекция</h2>
-<div class="cards">
-<button class="card" onclick="showPage('library')">
-<span>♫</span>
-<strong>Медиатека</strong>
-</button>
-<button class="card" onclick="showPage('search')">
-<span>⌕</span>
-<strong>Поиск</strong>
-</button>
-<button class="card" onclick="document.getElementById('files').click()">
-<span>＋</span>
-<strong>Добавить музыку</strong>
-</button>
-<button class="card" onclick="showPage('library')">
-<span>▷</span>
-<strong>Все треки</strong>
-</button>
+<h2>Сейчас популярно</h2>
+<p class="muted">Музыкальный каталог Audius</p>
+<div id="trending" class="status">
+Загрузка музыки...
 </div>
-
-<h2>Добро пожаловать</h2>
-<p class="muted">
-Открой новый мир музыки вместе с SONVEX.
-</p>
+<button onclick="loadTrending()">Обновить</button>
 </section>
 
 <section id="search" class="page">
-<h2>Поиск</h2>
+<h2>Поиск музыки</h2>
+<form class="searchform" id="searchForm">
 <input type="search" id="query"
-placeholder="Название трека..."
-oninput="renderTracks()">
-<p class="muted">Поиск по личной медиатеке</p>
+placeholder="Трек или исполнитель...">
+<button class="primary" type="submit">Найти</button>
+</form>
+<p class="muted">Поиск по каталогу Audius</p>
 <div id="results"></div>
 </section>
 
 <section id="library" class="page">
 <h2>Медиатека</h2>
-<p class="muted">Твоя личная коллекция музыки</p>
 <button class="primary"
 onclick="document.getElementById('files').click()">
-＋ Добавить треки
+＋ Импорт музыки
 </button>
 <input type="file" id="files"
 accept="audio/*" multiple hidden>
-<div id="tracks"></div>
+<h2>Избранное</h2>
+<div id="favorites"></div>
+<h2>Мои файлы</h2>
+<div id="local"></div>
 </section>
 </main>
 
 <div class="player">
-<div class="now" id="now">♫ Выбери музыку</div>
-<audio id="audio" controls preload="metadata"></audio>
+<div class="playerrow">
+<img id="playerCover" class="cover" alt="">
+<div class="trackinfo">
+<strong id="now">Выбери музыку</strong>
+<small id="artist">SONVEX Music</small>
 </div>
+<div class="controls">
+<button onclick="previous()" aria-label="Предыдущий">|◀</button>
+<button id="play" onclick="togglePlay()" aria-label="Воспроизведение">▶</button>
+<button onclick="next()" aria-label="Следующий">▶|</button>
+</div>
+</div>
+<input type="range" id="progress"
+min="0" max="1000" value="0" aria-label="Позиция">
+<div class="times">
+<span id="elapsed">0:00</span>
+<span id="duration">0:00</span>
+</div>
+<div id="playerStatus" class="muted" role="status"></div>
+</div>
+
+<audio id="audio" preload="metadata"></audio>
 
 <nav>
 <button class="active" data-page="home"
@@ -252,9 +284,22 @@ onclick="showPage('library')">
 </nav>
 
 <script>
-const tracks=[];
-const audio=document.getElementById('audio');
+const API='https://api.audius.co/v1';
+const $=id=>document.getElementById(id);
+const audio=$('audio');
+
+let favorites=[];
+try{
+favorites=JSON.parse(localStorage.getItem('sonvex_favorites')||'[]');
+if(!Array.isArray(favorites))favorites=[];
+}catch(e){favorites=[]}
+
+let trending=[];
+let results=[];
+let localTracks=[];
+let queue=[];
 let current=-1;
+let searchVersion=0;
 
 function showPage(id){
 document.querySelectorAll('.page').forEach(el=>{
@@ -263,69 +308,252 @@ el.classList.toggle('active',el.id===id);
 document.querySelectorAll('nav button').forEach(el=>{
 el.classList.toggle('active',el.dataset.page===id);
 });
+window.scrollTo(0,0);
 }
 
-document.getElementById('files').addEventListener('change',e=>{
-for(const file of e.target.files){
-tracks.push({
-name:file.name.replace(/\.[^.]+$/,''),
-url:URL.createObjectURL(file)
+async function request(path){
+const response=await fetch(API+path);
+if(!response.ok)throw new Error('HTTP '+response.status);
+const json=await response.json();
+if(!Array.isArray(json.data))throw new Error('Invalid response');
+return json.data;
+}
+
+function normalize(track){
+return {
+id:String(track.id),
+title:track.title||'Без названия',
+artist:track.user?.name||'Неизвестный исполнитель',
+cover:track.artwork?.['150x150']||
+track.artwork?.['480x480']||'',
+url:API+'/tracks/'+encodeURIComponent(track.id)+'/stream?app_name=SONVEX',
+local:false
+};
+}
+
+function available(track){
+return track.is_streamable!==false &&
+track.is_stream_gated!==true &&
+!track.stream_conditions &&
+track.access?.stream!==false;
+}
+
+async function loadTrending(){
+$('trending').textContent='Загрузка музыки...';
+try{
+const data=await request('/tracks/trending?limit=30&app_name=SONVEX');
+trending=data.filter(available).map(normalize);
+render('trending',trending);
+}catch(e){
+$('trending').textContent='Каталог недоступен. Попробуй обновить страницу.';
+}
+}
+
+$('searchForm').addEventListener('submit',async e=>{
+e.preventDefault();
+const version=++searchVersion;
+const query=$('query').value.trim();
+if(!query){
+$('results').textContent='Введи название песни.';
+return;
+}
+$('results').textContent='Ищем музыку...';
+try{
+const data=await request('/tracks/search?query='+encodeURIComponent(query)+'&limit=40&app_name=SONVEX');
+if(version!==searchVersion)return;
+results=data.filter(available).map(normalize);
+render('results',results);
+}catch(e){
+if(version===searchVersion){
+$('results').textContent='Ошибка поиска. Попробуй ещё раз.';
+}
+}
+});
+
+function render(id,list){
+const container=$(id);
+container.replaceChildren();
+
+if(!list.length){
+container.textContent='Треки не найдены';
+return;
+}
+
+list.forEach((track,index)=>{
+const row=document.createElement('div');
+row.className='track';
+
+const image=document.createElement('img');
+image.className='cover';
+image.alt='';
+image.loading='lazy';
+if(track.cover)image.src=track.cover;
+
+const info=document.createElement('button');
+info.className='trackinfo';
+
+const title=document.createElement('strong');
+title.textContent=track.title;
+
+const artist=document.createElement('small');
+artist.textContent=track.artist;
+
+info.append(title,artist);
+info.onclick=()=>playTrack(list,index);
+row.append(image,info);
+
+if(!track.local){
+const heart=document.createElement('button');
+heart.className='like';
+heart.textContent=favorites.some(t=>t.id===track.id)?'♥':'♡';
+heart.setAttribute('aria-label','Избранное');
+heart.onclick=()=>toggleFavorite(track);
+row.append(heart);
+}
+container.append(row);
 });
 }
-renderTracks();
-showPage('library');
+
+function toggleFavorite(track){
+if(favorites.some(t=>t.id===track.id)){
+favorites=favorites.filter(t=>t.id!==track.id);
+}else{
+favorites.push(track);
+}
+try{
+localStorage.setItem('sonvex_favorites',JSON.stringify(favorites));
+}catch(e){
+alert('Не удалось сохранить избранное.');
+}
+render('favorites',favorites);
+render('trending',trending);
+render('results',results);
+}
+
+function playTrack(list,index){
+if(!list[index])return;
+queue=list.slice();
+current=index;
+const track=queue[current];
+
+$('now').textContent=track.title;
+$('artist').textContent=track.artist;
+$('playerStatus').textContent='';
+$('progress').value=0;
+$('elapsed').textContent='0:00';
+$('duration').textContent='0:00';
+
+if(track.cover){
+$('playerCover').src=track.cover;
+}else{
+$('playerCover').removeAttribute('src');
+}
+
+audio.src=track.url;
+audio.play().catch(()=>{
+$('playerStatus').textContent='Нажми Play или выбери другой трек.';
+});
+
+if('mediaSession' in navigator && 'MediaMetadata' in window){
+try{
+navigator.mediaSession.metadata=new MediaMetadata({
+title:track.title,
+artist:track.artist,
+album:'SONVEX',
+artwork:track.cover?[{src:track.cover}]:[]
+});
+}catch(e){}
+}
+}
+
+function togglePlay(){
+if(current<0){
+if(trending.length)playTrack(trending,0);
+else $('playerStatus').textContent='Сначала выбери трек.';
+return;
+}
+if(audio.paused){
+audio.play().catch(()=>{
+$('playerStatus').textContent='Трек недоступен.';
+});
+}else audio.pause();
+}
+
+function next(){
+if(current+1<queue.length)playTrack(queue,current+1);
+}
+
+function previous(){
+if(audio.currentTime>3){
+audio.currentTime=0;
+}else if(current>0){
+playTrack(queue,current-1);
+}
+}
+
+function formatTime(seconds){
+if(!Number.isFinite(seconds))return '0:00';
+return Math.floor(seconds/60)+':'+
+String(Math.floor(seconds%60)).padStart(2,'0');
+}
+
+audio.addEventListener('play',()=>{
+$('play').textContent='Ⅱ';
+$('playerStatus').textContent='';
+});
+
+audio.addEventListener('pause',()=>{
+$('play').textContent='▶';
+});
+
+audio.addEventListener('ended',next);
+
+audio.addEventListener('error',()=>{
+$('playerStatus').textContent='Трек недоступен для воспроизведения.';
+$('play').textContent='▶';
+});
+
+audio.addEventListener('timeupdate',()=>{
+$('elapsed').textContent=formatTime(audio.currentTime);
+$('duration').textContent=formatTime(audio.duration);
+if(Number.isFinite(audio.duration)&&audio.duration>0){
+$('progress').value=audio.currentTime/audio.duration*1000;
+}
+});
+
+$('progress').addEventListener('input',()=>{
+if(Number.isFinite(audio.duration)){
+audio.currentTime=Number($('progress').value)/1000*audio.duration;
+}
+});
+
+$('files').addEventListener('change',e=>{
+for(const file of e.target.files){
+localTracks.push({
+id:'local-'+Date.now()+'-'+localTracks.length,
+title:file.name.replace(/\.[^.]+$/,''),
+artist:'Локальная музыка',
+cover:'',
+url:URL.createObjectURL(file),
+local:true
+});
+}
+render('local',localTracks);
 e.target.value='';
 });
 
-function renderTracks(){
-const query=document.getElementById('query').value.toLowerCase();
-for(const id of ['tracks','results']){
-const container=document.getElementById(id);
-container.replaceChildren();
-
-tracks.forEach((track,index)=>{
-if(id==='results'&&!track.name.toLowerCase().includes(query))return;
-
-const button=document.createElement('button');
-button.className='track';
-
-const icon=document.createElement('span');
-icon.className='track-icon';
-icon.textContent='♫';
-
-const name=document.createElement('span');
-name.className='track-name';
-name.textContent=track.name;
-
-button.append(icon,name);
-button.onclick=()=>playTrack(index);
-container.append(button);
-});
-
-if(!container.children.length){
-const p=document.createElement('p');
-p.className='muted';
-p.textContent='Треки не найдены';
-container.append(p);
-}
-}
+if('mediaSession' in navigator){
+try{
+navigator.mediaSession.setActionHandler('play',()=>audio.play().catch(()=>{}));
+navigator.mediaSession.setActionHandler('pause',()=>audio.pause());
+navigator.mediaSession.setActionHandler('nexttrack',next);
+navigator.mediaSession.setActionHandler('previoustrack',previous);
+}catch(e){}
 }
 
-function playTrack(index){
-current=index;
-audio.src=tracks[index].url;
-document.getElementById('now').textContent=tracks[index].name;
-audio.play().catch(()=>{
-document.getElementById('now').textContent=
-tracks[index].name+' — нажми Play';
-});
-}
-
-audio.addEventListener('ended',()=>{
-if(current+1<tracks.length)playTrack(current+1);
-});
-
-renderTracks();
+render('favorites',favorites);
+render('local',localTracks);
+loadTrending();
 </script>
 </body>
 </html>
