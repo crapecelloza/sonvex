@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SONVEX — SoundCloud</title>
+<style>
+body{
+background:#090909;
+color:white;
+font-family:Arial,sans-serif;
+padding:20px;
+}
+h1{
+color:#d5fa38;
+font-size:36px;
+}
+iframe{
+width:100%;
+border:0;
+border-radius:12px;
+}
+a{color:#d5fa38}
+</style>
+</head>
+<body>
+
+<h1>SONVEX.</h1>
+<p>SOUNDCLOUD / TEST</p>
+
+<iframe
+height="450"
+scrolling="no"
+allow="autoplay"
+title="SoundCloud player"
+src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fhuskymus%2Fvetrom-snegom-znoem-12&color=%23d5fa38&auto_play=false&visual=true">
+</iframe>
+
+<p>Источник: SoundCloud</p>
+
+<a href="./">Вернуться в SONVEX</a>
+
+</body>
+</html>
+
