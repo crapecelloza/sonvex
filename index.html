@@ -3,79 +3,178 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#09090f">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>SONVEX Music</title>
+<title>SONVEX — Underground</title>
 <style>
 *{box-sizing:border-box}
 :root{
---bg:#09090f;
---panel:#191921;
---accent:#a78bfa;
---muted:#9999aa;
+--bg:#090909;
+--panel:#171717;
+--accent:#d5fa38;
+--muted:#929292;
 }
 body{
 margin:0;
 background:var(--bg);
 color:#fff;
-font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
 }
-header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:24px 20px;
-padding-top:calc(24px + env(safe-area-inset-top));
-}
-.logo{
-color:var(--accent);
-font-weight:900;
-font-size:25px;
-letter-spacing:5px;
-}
-.version{color:var(--muted);font-size:11px}
-main{padding:0 18px 240px}
-.hero{
-background:linear-gradient(135deg,#5934a4,#21152f,#15151d);
-border-radius:24px;
-padding:25px;
-margin-bottom:26px;
-}
-.hero small{letter-spacing:2px}
-.hero h1{font-size:30px;margin:12px 0}
-.hero p{color:#d5c9f5;font-size:14px}
-h2{font-size:23px;margin-top:24px}
+button,input{font:inherit}
 button{
 border:0;
-color:inherit;
 background:none;
-font:inherit;
+color:inherit;
 cursor:pointer;
+}
+button:active{opacity:.7}
+header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:22px 18px;
+padding-top:calc(22px + env(safe-area-inset-top));
+}
+.logo{
+font-size:30px;
+font-weight:950;
+letter-spacing:-2px;
+color:var(--accent);
+}
+.version{
+font-size:10px;
+color:var(--muted);
+letter-spacing:2px;
+}
+main{padding:0 16px 230px}
+.page{display:none}
+.page.active{display:block}
+.hero{
+position:relative;
+overflow:hidden;
+background:var(--accent);
+color:#080808;
+padding:25px 20px;
+border-radius:8px;
+}
+.hero:after{
+content:"102";
+position:absolute;
+right:-12px;
+bottom:-45px;
+font-size:170px;
+font-weight:950;
+opacity:.09;
+pointer-events:none;
+}
+.hero small{
+font-size:11px;
+font-weight:900;
+letter-spacing:2px;
+}
+.hero h1{
+font-size:clamp(38px,12vw,65px);
+line-height:.9;
+letter-spacing:-3px;
+margin:20px 0;
+font-weight:950;
+}
+.hero p{font-size:14px;font-weight:600}
+.darkbtn{
+background:#090909;
+color:var(--accent);
+padding:13px 20px;
+font-weight:800;
+border-radius:4px;
+}
+h2{
+font-size:23px;
+letter-spacing:-.7px;
+margin:27px 0 14px;
+}
+.muted{color:var(--muted);font-size:13px}
+.artists{
+display:flex;
+gap:10px;
+overflow-x:auto;
+padding-bottom:10px;
+}
+.artistcard{
+min-width:125px;
+background:var(--panel);
+border:1px solid #303030;
+border-radius:8px;
+padding:15px;
+text-align:left;
+}
+.artistcard b{
+display:block;
+font-size:15px;
+margin-top:20px;
+}
+.artistcard span{
+font-size:25px;
+font-weight:900;
+color:var(--accent);
+}
+.artistcard small{
+display:block;
+color:var(--muted);
+margin-top:5px;
+}
+.genres{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+.genre{
+min-height:110px;
+padding:16px;
+text-align:left;
+font-size:21px;
+font-weight:950;
+letter-spacing:-1px;
+border-radius:6px;
+}
+.genre:nth-child(1){background:#d5fa38;color:#111}
+.genre:nth-child(2){background:#242424}
+.genre:nth-child(3){background:#a52d38}
+.genre:nth-child(4){background:#483879}
+.searchform{
+display:flex;
+gap:8px;
+}
+input[type=search],input[type=text]{
+width:100%;
+min-width:0;
+background:#191919;
+color:#fff;
+border:1px solid #333;
+border-radius:7px;
+padding:15px;
+font-size:16px;
 }
 .primary{
 background:var(--accent);
-color:#100c19;
-padding:13px 22px;
-border-radius:30px;
-font-weight:700;
+color:#111;
+padding:13px 16px;
+border-radius:6px;
+font-weight:800;
 }
-.page{display:none}
-.page.active{display:block}
-.muted{color:var(--muted);font-size:13px}
 .track{
 display:flex;
 align-items:center;
-gap:12px;
-padding:12px 0;
-border-bottom:1px solid #22222c;
+gap:11px;
+padding:10px 0;
+border-bottom:1px solid #222;
 }
 .cover{
 width:54px;
 height:54px;
-border-radius:10px;
-background:#302343;
 object-fit:cover;
+background:#262626;
+border-radius:5px;
 flex-shrink:0;
 }
 .trackinfo{
@@ -86,44 +185,31 @@ padding:0;
 }
 .trackinfo strong,.trackinfo small{
 display:block;
-overflow:hidden;
 white-space:nowrap;
+overflow:hidden;
 text-overflow:ellipsis;
 }
 .trackinfo strong{font-size:15px}
 .trackinfo small{
+font-size:12px;
 color:var(--muted);
 margin-top:5px;
-font-size:12px;
 }
 .like{
-font-size:24px;
+font-size:23px;
 color:var(--accent);
-padding:10px;
+padding:8px;
 }
-input[type=search]{
-width:100%;
-background:var(--panel);
-border:1px solid #34343f;
-border-radius:15px;
-padding:16px;
-font-size:16px;
-color:white;
-}
-.searchform{
-display:flex;
-gap:8px;
-}
-.searchform input{min-width:0}
+.add{font-size:22px;padding:8px}
 .player{
 position:fixed;
-left:10px;
-right:10px;
-bottom:calc(72px + env(safe-area-inset-bottom));
-padding:12px;
-background:#211b30;
-border:1px solid #382d4b;
-border-radius:18px;
+bottom:calc(65px + env(safe-area-inset-bottom));
+left:8px;
+right:8px;
+background:#1b1b1b;
+border:1px solid #383838;
+border-radius:9px;
+padding:10px;
 z-index:10;
 }
 .playerrow{
@@ -132,113 +218,182 @@ align-items:center;
 gap:10px;
 }
 .playerrow .cover{
-width:44px;
-height:44px;
+width:43px;
+height:43px;
 }
-.controls{
-display:flex;
-align-items:center;
-gap:4px;
-}
-.controls button{
-font-size:21px;
-padding:8px;
-}
-#play{
+.play{
 background:var(--accent);
-color:#100b19;
+color:#111;
 border-radius:50%;
-width:42px;
-height:42px;
+width:43px;
+height:43px;
+font-size:20px;
+font-weight:900;
+flex-shrink:0;
 }
-#progress{
+input[type=range]{
 width:100%;
 accent-color:var(--accent);
-margin:10px 0 0;
-}
-.times{
-display:flex;
-justify-content:space-between;
-font-size:10px;
-color:var(--muted);
 }
 nav{
 position:fixed;
 bottom:0;
 left:0;
 right:0;
+background:#101010;
+border-top:1px solid #292929;
 display:flex;
 justify-content:space-around;
-background:#111118;
-border-top:1px solid #25252f;
-padding:10px 0 calc(10px + env(safe-area-inset-bottom));
+padding:8px 0 calc(10px + env(safe-area-inset-bottom));
 z-index:11;
 }
 nav button{
-color:var(--muted);
+color:#888;
 font-size:11px;
-min-width:80px;
+min-width:65px;
 }
-nav button span{
+nav span{
 display:block;
 font-size:25px;
-margin-bottom:4px;
+margin-bottom:3px;
 }
 nav button.active{color:var(--accent)}
-.status{
-color:var(--muted);
-padding:16px 0;
+.full{
+display:none;
+position:fixed;
+inset:0;
+background:linear-gradient(160deg,#343c18,#101010 55%,#090909);
+z-index:30;
+padding:calc(20px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
+overflow-y:auto;
+}
+.full.active{display:block}
+.fulltop{
+display:flex;
+align-items:center;
+justify-content:space-between;
+font-size:13px;
+letter-spacing:2px;
+}
+.bigcover{
+width:100%;
+max-width:380px;
+aspect-ratio:1;
+display:block;
+margin:30px auto;
+object-fit:cover;
+background:#232323;
+border-radius:10px;
+}
+.fulltitle{font-size:27px;font-weight:900}
+.fullartist{color:#aaa;margin:7px 0 25px}
+.times{
+display:flex;
+justify-content:space-between;
+font-size:12px;
+color:#aaa;
+}
+.fullcontrols{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin:25px 0;
+}
+.fullcontrols button{font-size:23px;padding:8px}
+.fullcontrols .play{
+width:72px;
+height:72px;
+font-size:30px;
+}
+.on{color:var(--accent)!important}
+.playlist{
+background:#191919;
+border:1px solid #333;
+border-radius:6px;
+padding:14px;
+margin:10px 0;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+.external{
+display:block;
+color:var(--accent);
+padding:14px 0;
 font-size:14px;
 }
+.status{color:#aaa;font-size:12px}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">SONVEX</div>
-<div class="version">V.02</div>
+<div class="logo">SONVEX.</div>
+<div class="version">UNDERGROUND / 03</div>
 </header>
 
 <main>
 <section id="home" class="page active">
 <div class="hero">
-<small>SOUND WITHOUT LIMITS</small>
-<h1>Почувствуй<br>каждый звук.</h1>
-<p>Твоя музыка. Твои правила.</p>
-<button class="primary" onclick="showPage('search')">
-Найти музыку
+<small>LOCAL SCENE / 102</small>
+<h1>УФА<br>НА ЗВУКЕ.</h1>
+<p>Не следуй за трендами.</p>
+<button class="darkbtn" onclick="quickSearch('Ufa')">
+ОТКРЫТЬ СЦЕНУ ↗
 </button>
 </div>
 
-<h2>Сейчас популярно</h2>
-<p class="muted">Музыкальный каталог Audius</p>
-<div id="trending" class="status">
-Загрузка музыки...
+<h2>Уфимская сцена</h2>
+<div id="artists" class="artists"></div>
+
+<h2>Выбери свой вайб</h2>
+<div class="genres">
+<button class="genre" onclick="quickSearch('Russian rap')">РУССКИЙ<br>РЭП ↗</button>
+<button class="genre" onclick="quickSearch('Underground hip hop')">UNDER<br>GROUND ↗</button>
+<button class="genre" onclick="quickSearch('Phonk')">NIGHT<br>DRIVE ↗</button>
+<button class="genre" onclick="quickSearch('Trap')">TRAP<br>MODE ↗</button>
 </div>
-<button onclick="loadTrending()">Обновить</button>
+
+<h2>Сейчас на волне</h2>
+<div id="trending" class="status">Загрузка...</div>
+<button onclick="loadTrending()">Обновить ↻</button>
 </section>
 
 <section id="search" class="page">
-<h2>Поиск музыки</h2>
-<form class="searchform" id="searchForm">
-<input type="search" id="query"
-placeholder="Трек или исполнитель...">
-<button class="primary" type="submit">Найти</button>
+<h2>Найди свой звук.</h2>
+<form id="searchForm" class="searchform">
+<input type="search" id="query" placeholder="Трек или артист">
+<button class="primary">Найти</button>
 </form>
-<p class="muted">Поиск по каталогу Audius</p>
+<p class="muted">Результаты из Audius</p>
 <div id="results"></div>
+<a id="soundcloud" class="external"
+target="_blank" rel="noopener noreferrer"
+href="https://soundcloud.com/search">
+Искать в SoundCloud ↗
+</a>
+<p class="muted">SoundCloud открывается отдельно.</p>
 </section>
 
 <section id="library" class="page">
-<h2>Медиатека</h2>
-<button class="primary"
-onclick="document.getElementById('files').click()">
-＋ Импорт музыки
+<h2>Твоя музыка.</h2>
+<button class="primary" onclick="$('files').click()">
+＋ Импорт аудио
 </button>
-<input type="file" id="files"
-accept="audio/*" multiple hidden>
+<input type="file" id="files" accept="audio/*" multiple hidden>
+
+<h2>Плейлисты</h2>
+<button class="primary" onclick="createPlaylist()">
+＋ Создать плейлист
+</button>
+<div id="playlists"></div>
+<h2 id="playlistTitle"></h2>
+<div id="playlistTracks"></div>
+
 <h2>Избранное</h2>
 <div id="favorites"></div>
+<h2>Недавно слушал</h2>
+<div id="history"></div>
 <h2>Мои файлы</h2>
 <div id="local"></div>
 </section>
@@ -246,60 +401,111 @@ accept="audio/*" multiple hidden>
 
 <div class="player">
 <div class="playerrow">
-<img id="playerCover" class="cover" alt="">
-<div class="trackinfo">
-<strong id="now">Выбери музыку</strong>
-<small id="artist">SONVEX Music</small>
-</div>
-<div class="controls">
-<button onclick="previous()" aria-label="Предыдущий">|◀</button>
-<button id="play" onclick="togglePlay()" aria-label="Воспроизведение">▶</button>
+<img id="miniCover" class="cover" alt="" onclick="openPlayer()">
+<button class="trackinfo" onclick="openPlayer()">
+<strong id="miniTitle">Выбери музыку</strong>
+<small id="miniArtist">SONVEX</small>
+</button>
+<button class="play" id="miniPlay" onclick="togglePlay()">▶</button>
 <button onclick="next()" aria-label="Следующий">▶|</button>
 </div>
+<input type="range" id="miniProgress" min="0" max="1000" value="0" aria-label="Перемотка">
+<div id="status" class="status"></div>
 </div>
-<input type="range" id="progress"
-min="0" max="1000" value="0" aria-label="Позиция">
+
+<div id="fullPlayer" class="full">
+<div class="fulltop">
+<button onclick="closePlayer()">▼</button>
+<b>СЕЙЧАС ИГРАЕТ</b>
+<button onclick="favoriteCurrent()">♡</button>
+</div>
+<img id="bigCover" class="bigcover" alt="">
+<div id="fullTitle" class="fulltitle">SONVEX</div>
+<div id="fullArtist" class="fullartist">Выбери трек</div>
+<input type="range" id="fullProgress" min="0" max="1000" value="0" aria-label="Перемотка">
 <div class="times">
 <span id="elapsed">0:00</span>
 <span id="duration">0:00</span>
 </div>
-<div id="playerStatus" class="muted" role="status"></div>
+<div class="fullcontrols">
+<button id="shuffle" onclick="toggleShuffle()" aria-label="Случайный порядок">⤨</button>
+<button onclick="previous()" aria-label="Предыдущий">|◀</button>
+<button class="play" id="fullPlay" onclick="togglePlay()">▶</button>
+<button onclick="next()" aria-label="Следующий">▶|</button>
+<button id="repeat" onclick="toggleRepeat()" aria-label="Повтор">↻</button>
+</div>
+<button class="primary" onclick="addCurrent()">＋ В плейлист</button>
+<p id="fullStatus" class="status"></p>
 </div>
 
 <audio id="audio" preload="metadata"></audio>
 
 <nav>
-<button class="active" data-page="home"
-onclick="showPage('home')">
+<button class="active" data-page="home" onclick="showPage('home')">
 <span>⌂</span>Главная
 </button>
-<button data-page="search"
-onclick="showPage('search')">
+<button data-page="search" onclick="showPage('search')">
 <span>⌕</span>Поиск
 </button>
-<button data-page="library"
-onclick="showPage('library')">
+<button data-page="library" onclick="showPage('library')">
 <span>♫</span>Медиатека
 </button>
 </nav>
 
 <script>
-const API='https://api.audius.co/v1';
 const $=id=>document.getElementById(id);
+const API='https://api.audius.co/v1';
 const audio=$('audio');
 
-let favorites=[];
+function read(key){
 try{
-favorites=JSON.parse(localStorage.getItem('sonvex_favorites')||'[]');
-if(!Array.isArray(favorites))favorites=[];
-}catch(e){favorites=[]}
+const value=JSON.parse(localStorage.getItem(key)||'[]');
+return Array.isArray(value)?value:[];
+}catch{return []}
+}
 
-let trending=[];
-let results=[];
-let localTracks=[];
-let queue=[];
-let current=-1;
-let searchVersion=0;
+function save(key,value){
+try{
+localStorage.setItem(key,JSON.stringify(value));
+}catch{
+alert('Не удалось сохранить данные.');
+}
+}
+
+let favorites=read('sonvex_favorites');
+let history=read('sonvex_history');
+let playlists=read('sonvex_playlists');
+let trending=[],results=[],localTracks=[];
+let queue=[],current=-1,selectedPlaylist=-1;
+let shuffle=false,repeat=false,searchVersion=0;
+
+const artists=[
+['Boulevard Depo','BD'],
+['Thomas Mraz','TM'],
+['i61','61'],
+['FACE','F'],
+['MORGENSHTERN','M'],
+['Basic Boy','BB'],
+['Glebasta Spal','GS'],
+['LIZER','LZ'],
+['JEEMBO','J'],
+['PHARAOH','PH'],
+['Big Baby Tape','BBT']
+];
+
+artists.forEach(([name,initials],index)=>{
+const button=document.createElement('button');
+button.className='artistcard';
+const mark=document.createElement('span');
+mark.textContent=initials;
+const title=document.createElement('b');
+title.textContent=name;
+const label=document.createElement('small');
+label.textContent=index<7?'Уфа / сцена':'Русский рэп';
+button.append(mark,title,label);
+button.onclick=()=>quickSearch(name);
+$('artists').append(button);
+});
 
 function showPage(id){
 document.querySelectorAll('.page').forEach(el=>{
@@ -313,69 +519,80 @@ window.scrollTo(0,0);
 
 async function request(path){
 const response=await fetch(API+path);
-if(!response.ok)throw new Error('HTTP '+response.status);
+if(!response.ok)throw Error('HTTP '+response.status);
 const json=await response.json();
-if(!Array.isArray(json.data))throw new Error('Invalid response');
+if(!Array.isArray(json.data))throw Error('Invalid response');
 return json.data;
 }
 
-function normalize(track){
+function available(t){
+return t.is_streamable!==false &&
+t.is_stream_gated!==true &&
+!t.stream_conditions &&
+t.access?.stream!==false;
+}
+
+function normalize(t){
 return {
-id:String(track.id),
-title:track.title||'Без названия',
-artist:track.user?.name||'Неизвестный исполнитель',
-cover:track.artwork?.['150x150']||
-track.artwork?.['480x480']||'',
-url:API+'/tracks/'+encodeURIComponent(track.id)+'/stream?app_name=SONVEX',
+id:String(t.id),
+title:t.title||'Без названия',
+artist:t.user?.name||'Неизвестный артист',
+cover:t.artwork?.['480x480']||t.artwork?.['150x150']||'',
+url:API+'/tracks/'+encodeURIComponent(t.id)+'/stream?app_name=SONVEX',
 local:false
 };
 }
 
-function available(track){
-return track.is_streamable!==false &&
-track.is_stream_gated!==true &&
-!track.stream_conditions &&
-track.access?.stream!==false;
-}
-
 async function loadTrending(){
-$('trending').textContent='Загрузка музыки...';
+$('trending').textContent='Загрузка...';
 try{
-const data=await request('/tracks/trending?limit=30&app_name=SONVEX');
+const data=await request('/tracks/trending?limit=50&app_name=SONVEX');
 trending=data.filter(available).map(normalize);
 render('trending',trending);
-}catch(e){
-$('trending').textContent='Каталог недоступен. Попробуй обновить страницу.';
+}catch{
+$('trending').textContent='Каталог временно недоступен.';
 }
 }
 
-$('searchForm').addEventListener('submit',async e=>{
+function quickSearch(name){
+showPage('search');
+$('query').value=name;
+searchMusic();
+}
+
+$('searchForm').onsubmit=e=>{
 e.preventDefault();
+searchMusic();
+};
+
+async function searchMusic(){
 const version=++searchVersion;
-const query=$('query').value.trim();
-if(!query){
-$('results').textContent='Введи название песни.';
+const q=$('query').value.trim();
+if(!q){
+$('results').textContent='Введи название.';
 return;
 }
+$('soundcloud').href='https://soundcloud.com/search/sounds?q='+encodeURIComponent(q);
 $('results').textContent='Ищем музыку...';
+
 try{
-const data=await request('/tracks/search?query='+encodeURIComponent(query)+'&limit=40&app_name=SONVEX');
+const data=await request('/tracks/search?query='+encodeURIComponent(q)+'&limit=100&app_name=SONVEX');
 if(version!==searchVersion)return;
 results=data.filter(available).map(normalize);
 render('results',results);
-}catch(e){
+}catch{
 if(version===searchVersion){
-$('results').textContent='Ошибка поиска. Попробуй ещё раз.';
+$('results').textContent='Ошибка поиска. Попробуй снова.';
 }
 }
-});
+}
 
 function render(id,list){
 const container=$(id);
 container.replaceChildren();
 
 if(!list.length){
-container.textContent='Треки не найдены';
+container.textContent='Пока ничего нет.';
 return;
 }
 
@@ -388,16 +605,14 @@ image.className='cover';
 image.alt='';
 image.loading='lazy';
 if(track.cover)image.src=track.cover;
+image.onclick=()=>playTrack(list,index);
 
 const info=document.createElement('button');
 info.className='trackinfo';
-
 const title=document.createElement('strong');
 title.textContent=track.title;
-
 const artist=document.createElement('small');
 artist.textContent=track.artist;
-
 info.append(title,artist);
 info.onclick=()=>playTrack(list,index);
 row.append(image,info);
@@ -406,28 +621,110 @@ if(!track.local){
 const heart=document.createElement('button');
 heart.className='like';
 heart.textContent=favorites.some(t=>t.id===track.id)?'♥':'♡';
-heart.setAttribute('aria-label','Избранное');
 heart.onclick=()=>toggleFavorite(track);
-row.append(heart);
+
+const add=document.createElement('button');
+add.className='add';
+add.textContent='+';
+add.onclick=()=>addToPlaylist(track);
+row.append(heart,add);
 }
 container.append(row);
 });
 }
 
-function toggleFavorite(track){
-if(favorites.some(t=>t.id===track.id)){
-favorites=favorites.filter(t=>t.id!==track.id);
-}else{
-favorites.push(track);
-}
-try{
-localStorage.setItem('sonvex_favorites',JSON.stringify(favorites));
-}catch(e){
-alert('Не удалось сохранить избранное.');
-}
+function refresh(){
 render('favorites',favorites);
+render('history',history);
 render('trending',trending);
 render('results',results);
+render('local',localTracks);
+renderPlaylists();
+if(playlists[selectedPlaylist]){
+render('playlistTracks',playlists[selectedPlaylist].tracks);
+}
+}
+
+function toggleFavorite(track){
+if(!track||track.local)return;
+if(favorites.some(t=>t.id===track.id)){
+favorites=favorites.filter(t=>t.id!==track.id);
+}else favorites.unshift(track);
+save('sonvex_favorites',favorites);
+refresh();
+}
+
+function favoriteCurrent(){
+toggleFavorite(queue[current]);
+}
+
+function createPlaylist(){
+const name=prompt('Название плейлиста:')?.trim();
+if(!name)return;
+playlists.push({name,tracks:[]});
+save('sonvex_playlists',playlists);
+renderPlaylists();
+}
+
+function renderPlaylists(){
+$('playlists').replaceChildren();
+playlists.forEach((p,index)=>{
+const row=document.createElement('div');
+row.className='playlist';
+
+const button=document.createElement('button');
+button.textContent=p.name+' · '+p.tracks.length;
+button.onclick=()=>{
+selectedPlaylist=index;
+$('playlistTitle').textContent=p.name;
+render('playlistTracks',p.tracks);
+};
+
+const del=document.createElement('button');
+del.textContent='×';
+del.onclick=()=>{
+if(!confirm('Удалить плейлист?'))return;
+playlists.splice(index,1);
+selectedPlaylist=-1;
+$('playlistTitle').textContent='';
+$('playlistTracks').replaceChildren();
+save('sonvex_playlists',playlists);
+renderPlaylists();
+};
+row.append(button,del);
+$('playlists').append(row);
+});
+}
+
+function addToPlaylist(track){
+if(!track||track.local){
+alert('Пока в плейлисты можно добавлять онлайн-треки.');
+return;
+}
+if(!playlists.length)createPlaylist();
+if(!playlists.length)return;
+const choice=prompt(
+'Выбери номер плейлиста:\n'+
+playlists.map((p,i)=>(i+1)+'. '+p.name).join('\n')
+);
+if(choice===null)return;
+const index=Number(choice)-1;
+const p=playlists[index];
+if(!p)return;
+if(!p.tracks.some(t=>t.id===track.id)){
+p.tracks.push(track);
+save('sonvex_playlists',playlists);
+refresh();
+}
+}
+
+function addCurrent(){
+addToPlaylist(queue[current]);
+}
+
+function setStatus(message){
+$('status').textContent=message;
+$('fullStatus').textContent=message;
 }
 
 function playTrack(list,index){
@@ -436,22 +733,25 @@ queue=list.slice();
 current=index;
 const track=queue[current];
 
-$('now').textContent=track.title;
-$('artist').textContent=track.artist;
-$('playerStatus').textContent='';
-$('progress').value=0;
+$('miniTitle').textContent=track.title;
+$('fullTitle').textContent=track.title;
+$('miniArtist').textContent=track.artist;
+$('fullArtist').textContent=track.artist;
+
+for(const id of ['miniCover','bigCover']){
+if(track.cover)$(id).src=track.cover;
+else $(id).removeAttribute('src');
+}
+
+$('miniProgress').value=0;
+$('fullProgress').value=0;
 $('elapsed').textContent='0:00';
 $('duration').textContent='0:00';
 
-if(track.cover){
-$('playerCover').src=track.cover;
-}else{
-$('playerCover').removeAttribute('src');
-}
-
+setStatus('');
 audio.src=track.url;
 audio.play().catch(()=>{
-$('playerStatus').textContent='Нажми Play или выбери другой трек.';
+setStatus('Нажми Play или выбери другой трек.');
 });
 
 if('mediaSession' in navigator && 'MediaMetadata' in window){
@@ -462,25 +762,32 @@ artist:track.artist,
 album:'SONVEX',
 artwork:track.cover?[{src:track.cover}]:[]
 });
-}catch(e){}
+}catch{}
 }
 }
 
 function togglePlay(){
 if(current<0){
 if(trending.length)playTrack(trending,0);
-else $('playerStatus').textContent='Сначала выбери трек.';
+else setStatus('Сначала выбери музыку.');
 return;
 }
 if(audio.paused){
-audio.play().catch(()=>{
-$('playerStatus').textContent='Трек недоступен.';
-});
+audio.play().catch(()=>setStatus('Трек недоступен.'));
 }else audio.pause();
 }
 
 function next(){
-if(current+1<queue.length)playTrack(queue,current+1);
+if(!queue.length)return;
+if(shuffle&&queue.length>1){
+let index=current;
+while(index===current){
+index=Math.floor(Math.random()*queue.length);
+}
+playTrack(queue,index);
+}else if(current+1<queue.length){
+playTrack(queue,current+1);
+}
 }
 
 function previous(){
@@ -491,48 +798,81 @@ playTrack(queue,current-1);
 }
 }
 
-function formatTime(seconds){
-if(!Number.isFinite(seconds))return '0:00';
-return Math.floor(seconds/60)+':'+
-String(Math.floor(seconds%60)).padStart(2,'0');
+function toggleShuffle(){
+shuffle=!shuffle;
+$('shuffle').classList.toggle('on',shuffle);
+}
+
+function toggleRepeat(){
+repeat=!repeat;
+audio.loop=repeat;
+$('repeat').classList.toggle('on',repeat);
+}
+
+function openPlayer(){
+$('fullPlayer').classList.add('active');
+document.body.style.overflow='hidden';
+}
+
+function closePlayer(){
+$('fullPlayer').classList.remove('active');
+document.body.style.overflow='';
+}
+
+function formatTime(s){
+if(!Number.isFinite(s))return '0:00';
+return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 }
 
 audio.addEventListener('play',()=>{
-$('play').textContent='Ⅱ';
-$('playerStatus').textContent='';
+$('miniPlay').textContent='Ⅱ';
+$('fullPlay').textContent='Ⅱ';
+setStatus('');
+const track=queue[current];
+if(track&&!track.local){
+history=[track,...history.filter(t=>t.id!==track.id)].slice(0,50);
+save('sonvex_history',history);
+render('history',history);
+}
 });
 
 audio.addEventListener('pause',()=>{
-$('play').textContent='▶';
+$('miniPlay').textContent='▶';
+$('fullPlay').textContent='▶';
 });
 
 audio.addEventListener('ended',next);
 
 audio.addEventListener('error',()=>{
-$('playerStatus').textContent='Трек недоступен для воспроизведения.';
-$('play').textContent='▶';
+setStatus('Трек недоступен.');
+$('miniPlay').textContent='▶';
+$('fullPlay').textContent='▶';
 });
 
 audio.addEventListener('timeupdate',()=>{
 $('elapsed').textContent=formatTime(audio.currentTime);
 $('duration').textContent=formatTime(audio.duration);
 if(Number.isFinite(audio.duration)&&audio.duration>0){
-$('progress').value=audio.currentTime/audio.duration*1000;
+const value=audio.currentTime/audio.duration*1000;
+$('miniProgress').value=value;
+$('fullProgress').value=value;
 }
 });
 
-$('progress').addEventListener('input',()=>{
+for(const id of ['miniProgress','fullProgress']){
+$(id).oninput=()=>{
 if(Number.isFinite(audio.duration)){
-audio.currentTime=Number($('progress').value)/1000*audio.duration;
+audio.currentTime=Number($(id).value)/1000*audio.duration;
 }
-});
+};
+}
 
-$('files').addEventListener('change',e=>{
+$('files').onchange=e=>{
 for(const file of e.target.files){
 localTracks.push({
 id:'local-'+Date.now()+'-'+localTracks.length,
 title:file.name.replace(/\.[^.]+$/,''),
-artist:'Локальная музыка',
+artist:'Моя музыка',
 cover:'',
 url:URL.createObjectURL(file),
 local:true
@@ -540,7 +880,7 @@ local:true
 }
 render('local',localTracks);
 e.target.value='';
-});
+};
 
 if('mediaSession' in navigator){
 try{
@@ -548,11 +888,10 @@ navigator.mediaSession.setActionHandler('play',()=>audio.play().catch(()=>{}));
 navigator.mediaSession.setActionHandler('pause',()=>audio.pause());
 navigator.mediaSession.setActionHandler('nexttrack',next);
 navigator.mediaSession.setActionHandler('previoustrack',previous);
-}catch(e){}
+}catch{}
 }
 
-render('favorites',favorites);
-render('local',localTracks);
+refresh();
 loadTrending();
 </script>
 </body>
